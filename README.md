@@ -24,44 +24,75 @@ Specifications from the brief:
 
 The assembly, mates and animation live in Onshape. Parts made here are imported as STEP.
 
+## The stack
+
+| Job | Library |
+|---|---|
+| Kinematics, Jacobians, κ along the test path | NumPy |
+| Optimization of the dimensions | SciPy (`differential_evolution`, then `minimize`) |
+| Deriving the Jacobians symbolically (and LaTeX for the report) | SymPy |
+| Plots for the report | Matplotlib |
+| Parametric CAD → STEP | CadQuery |
+| Tests | pytest (dev only) |
+| Report | LaTeX (MiKTeX on Windows, MacTeX on macOS) |
+
+The team works on Windows (x64) and macOS (Apple Silicon). Python is pinned to **3.12** and
+`uv.lock` is resolved for both platforms.
+
 ## Setup
 
-The team works on Windows and macOS (Apple Silicon). Use Python 3.10 to 3.12; CadQuery ships
-native wheels for both, including arm64 Macs, so no Rosetta or conda is needed.
+### 1. Install uv
 
-**Windows (PowerShell)**
+[uv](https://docs.astral.sh/uv/) manages Python, the virtual environment and the packages.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+- **Windows:** `winget install astral-sh.uv`
+- **macOS:** `brew install uv`
 
-**macOS (Terminal, zsh)**
+You don't need to install Python yourself: uv downloads 3.12 if your machine doesn't have it.
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
+### 2. Create the environment
 
-If `python3 --version` is older than 3.10, install a newer one first (for example
-`brew install python@3.12`, then use `python3.12 -m venv .venv`).
-
-## Build and check a part
-
-Run from the repo root. Forward slashes work on both systems.
-
-**Windows**
-
-```powershell
-.venv\Scripts\python.exe cad/ujoint_fork.py
-.venv\Scripts\python.exe cad/check_step.py cad/out/ujoint_fork.step
-```
-
-**macOS**
+From the repo root, on either system:
 
 ```sh
-.venv/bin/python cad/ujoint_fork.py
-.venv/bin/python cad/check_step.py cad/out/ujoint_fork.step
+uv sync
 ```
+
+This builds `.venv` exactly as `uv.lock` says, including pytest. Run it again whenever someone
+changes `pyproject.toml` or `uv.lock` (after a `git pull`, for example).
+
+### 3. Install LaTeX (for the report)
+
+- **Windows:** [MiKTeX](https://miktex.org/download) (`winget install MiKTeX.MiKTeX`). Turn on
+  "install missing packages on the fly". `pdflatex` works out of the box. `latexmk` also needs Perl:
+  `winget install StrawberryPerl.StrawberryPerl`.
+- **macOS:** MacTeX (`brew install --cask mactex-no-gui`), which includes `latexmk` and every
+  package we'll need. Open a new terminal afterwards so `pdflatex` is on the PATH.
+
+### Without uv
+
+`requirements.txt` is exported from the lock file for anyone who can't use uv:
+`python -m pip install -r requirements.txt` in a Python 3.12 virtual environment.
+
+## Running things
+
+Always go through `uv run`: it uses the project environment on any OS, with no activation step.
+
+```sh
+uv run python cad/ujoint_fork.py
+uv run python cad/check_step.py cad/out/ujoint_fork.step
+uv run pytest
+```
+
+## Adding or updating a package
+
+```sh
+uv add <package>          # runtime dependency
+uv add --dev <package>    # tool only needed for development
+uv export --format requirements-txt --no-hashes --no-dev --no-emit-project -o requirements.txt
+```
+
+Commit `pyproject.toml`, `uv.lock` and `requirements.txt` together. Don't `pip install` into
+`.venv` by hand: the next `uv sync` removes anything not in the lock.
 
 Units are millimetres throughout.

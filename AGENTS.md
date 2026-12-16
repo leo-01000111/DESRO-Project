@@ -29,8 +29,16 @@ an animation, and a report.
 - Every part script keeps its parameters in one dict or block at the top.
 - After changing a part, run `cad/check_step.py` on its STEP file: it must say `valid: True`
   and `solids: 1`.
-- Python environment: `.venv` in this folder, built from `requirements.txt` (setup for each OS is
-  in the README). Add a package to `requirements.txt` in the same commit that starts using it.
+- **Python is managed with uv** (setup in the README). Run everything with `uv run …`
+  (`uv run python cad/part.py`, `uv run pytest`); after a pull that touches `pyproject.toml` or
+  `uv.lock`, run `uv sync`.
+- **Dependencies:** add them with `uv add` (or `uv add --dev`), never with `pip install`. Then
+  re-export `requirements.txt` with the command in the README, and commit `pyproject.toml`,
+  `uv.lock` and `requirements.txt` in the same commit as the code that needs the package.
+- The agreed stack is NumPy, SciPy, SymPy, Matplotlib, CadQuery and pytest. Ask the team before
+  adding anything heavy (PyTorch, JAX, …).
+- **`uv.lock` conflicts:** don't edit them by hand. Take `main`'s version, re-apply your
+  `uv add`, and let uv rewrite the lock.
 
 ## Windows and macOS
 
@@ -38,11 +46,14 @@ The team is on Windows and on macOS (Apple Silicon). Everything committed must w
 
 - **Paths in code:** use `pathlib.Path` and paths relative to the script
   (`Path(__file__).parent / "out"`), never absolute paths like `C:\...` or `/Users/...`.
-- **Commands in docs:** give both forms when they differ. The interpreter is
-  `.venv\Scripts\python.exe` on Windows and `.venv/bin/python` on macOS; script paths with forward
-  slashes (`cad/part.py`) work on both. Git commands are the same everywhere.
-- **Dependencies:** only add packages that install with pip on macOS arm64 and Windows x64. If a
-  package needs conda, Rosetta or a Windows-only binary, discuss it first.
+- **Commands in docs:** write them with `uv run` and forward slashes (`uv run python cad/part.py`):
+  that form works unchanged on both systems, as do git commands. Give two forms only when a
+  command really differs.
+- **Dependencies:** `uv.lock` is resolved for Windows x64 and macOS arm64 (see `[tool.uv]` in
+  `pyproject.toml`). If `uv add` can't resolve a package for both, don't force it: discuss it.
+  Nothing that needs conda, Rosetta or a Windows-only binary.
+- **LaTeX:** the report must build with `pdflatex` on MiKTeX and on MacTeX. Stick to common
+  packages that both ship with.
 - **Line endings:** `.gitattributes` normalises them; don't change `core.autocrlf` per repo or
   commit files with mixed endings.
 - **File names:** both systems ignore case by default, so `Part.py` and `part.py` collide. Use

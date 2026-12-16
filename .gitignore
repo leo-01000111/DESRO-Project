@@ -6,6 +6,19 @@ __pycache__/
 # generated CAD output (rebuild with the scripts in cad/)
 cad/out/*.svg
 
+# LaTeX build files (keep the .tex sources and the final PDF)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
 # OS / editor
 Thumbs.db
 .DS_Store
