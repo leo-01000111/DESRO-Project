@@ -1,0 +1,7 @@
+# Normalise line endings for text files
+* text=auto
+
+# Generated CAD files: never diff or merge line by line; regenerate from the script instead
+*.step binary
+*.stp  binary
+*.stl  binary
