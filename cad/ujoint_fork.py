@@ -1,6 +1,8 @@
 """Parametric universal-joint fork (yoke) for the DESRO Schonflies-motion generator.
 
-Run:  .venv\\Scripts\\python.exe cad\\ujoint_fork.py
+Run from the repo root:
+    Windows: .venv\\Scripts\\python.exe cad/ujoint_fork.py
+    macOS:   .venv/bin/python cad/ujoint_fork.py
 Writes cad/out/ujoint_fork.step (units: mm).
 
 Frame: the hub axis is +Z (it carries the link/shaft), the cross-pin axis is +X.

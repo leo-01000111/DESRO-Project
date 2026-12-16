@@ -1,6 +1,8 @@
 """Re-import a STEP file and print validity, volume and bounding box; also writes an SVG preview.
 
-Usage: .venv\\Scripts\\python.exe cad\\check_step.py cad/out/part.step
+Usage, from the repo root:
+    Windows: .venv\\Scripts\\python.exe cad/check_step.py cad/out/part.step
+    macOS:   .venv/bin/python cad/check_step.py cad/out/part.step
 """
 import sys
 

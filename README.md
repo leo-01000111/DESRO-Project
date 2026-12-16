@@ -24,18 +24,44 @@ Specifications from the brief:
 
 The assembly, mates and animation live in Onshape. Parts made here are imported as STEP.
 
-## Setup (Windows)
+## Setup
+
+The team works on Windows and macOS (Apple Silicon). Use Python 3.10 to 3.12; CadQuery ships
+native wheels for both, including arm64 Macs, so no Rosetta or conda is needed.
+
+**Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+**macOS (Terminal, zsh)**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+If `python3 --version` is older than 3.10, install a newer one first (for example
+`brew install python@3.12`, then use `python3.12 -m venv .venv`).
+
 ## Build and check a part
 
+Run from the repo root. Forward slashes work on both systems.
+
+**Windows**
+
 ```powershell
-.venv\Scripts\python.exe cad\ujoint_fork.py
-.venv\Scripts\python.exe cad\check_step.py cad/out/ujoint_fork.step
+.venv\Scripts\python.exe cad/ujoint_fork.py
+.venv\Scripts\python.exe cad/check_step.py cad/out/ujoint_fork.step
+```
+
+**macOS**
+
+```sh
+.venv/bin/python cad/ujoint_fork.py
+.venv/bin/python cad/check_step.py cad/out/ujoint_fork.step
 ```
 
 Units are millimetres throughout.

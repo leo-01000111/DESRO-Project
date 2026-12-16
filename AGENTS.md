@@ -1,11 +1,11 @@
 # AGENTS.md
 
 Instructions for anyone working in this repo, humans and AI coding agents alike (Claude Code,
-Codex, Cursor, Copilot…). Three people share it, so the git rules below are not optional.
+Codex, Cursor, Copilotâ€¦). Three people share it, so the git rules below are not optional.
 
 ## The project
 
-DESRO Project 3 (ECN, Mechanical Design Methods in Robotics): design a 4-DOF parallel Schönflies
+DESRO Project 3 (ECN, Mechanical Design Methods in Robotics): design a 4-DOF parallel SchĂ¶nflies
 motion generator (3 translations + 1 rotation about the vertical axis). Architecture: 4 actuated
 revolute joints, each leg with a parallelogram built from universal joints. Full specifications
 are in [README.md](README.md).
@@ -29,14 +29,31 @@ an animation, and a report.
 - Every part script keeps its parameters in one dict or block at the top.
 - After changing a part, run `cad/check_step.py` on its STEP file: it must say `valid: True`
   and `solids: 1`.
-- Python environment: `.venv` in this folder, built from `requirements.txt`. Add a package to
-  `requirements.txt` in the same commit that starts using it.
+- Python environment: `.venv` in this folder, built from `requirements.txt` (setup for each OS is
+  in the README). Add a package to `requirements.txt` in the same commit that starts using it.
+
+## Windows and macOS
+
+The team is on Windows and on macOS (Apple Silicon). Everything committed must work on both.
+
+- **Paths in code:** use `pathlib.Path` and paths relative to the script
+  (`Path(__file__).parent / "out"`), never absolute paths like `C:\...` or `/Users/...`.
+- **Commands in docs:** give both forms when they differ. The interpreter is
+  `.venv\Scripts\python.exe` on Windows and `.venv/bin/python` on macOS; script paths with forward
+  slashes (`cad/part.py`) work on both. Git commands are the same everywhere.
+- **Dependencies:** only add packages that install with pip on macOS arm64 and Windows x64. If a
+  package needs conda, Rosetta or a Windows-only binary, discuss it first.
+- **Line endings:** `.gitattributes` normalises them; don't change `core.autocrlf` per repo or
+  commit files with mixed endings.
+- **File names:** both systems ignore case by default, so `Part.py` and `part.py` collide. Use
+  lower-case `snake_case` names, and never rename a file by changing only its case.
+- **Junk files:** `.DS_Store` and `Thumbs.db` are ignored; don't force-add them.
 
 ## Git rules (three people, one repo)
 
 ### Every time you start
 
-```powershell
+```sh
 git switch main
 git pull --rebase
 ```
@@ -63,7 +80,7 @@ Never start work on a stale `main`.
 
 ### Syncing a branch
 
-```powershell
+```sh
 git fetch
 git rebase origin/main
 ```
