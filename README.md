@@ -21,6 +21,7 @@ Specifications from the brief:
 | `cad/` | Parametric parts in CadQuery (Python). Each script writes a STEP file to `cad/out/`. |
 | `cad/check_step.py` | Re-imports a STEP file, prints validity, volume and bounding box, and writes an SVG preview. |
 | `cad/out/` | Generated STEP files, imported into the shared Onshape document. |
+| `sandbox/` | Interactive 3D model of the robot in the browser: drag the platform, change lengths, play the test cycle. Run `uv run python -m http.server 8000 -d sandbox` and open <http://localhost:8000>. See [sandbox/README.md](sandbox/README.md). |
 
 The assembly, mates and animation live in Onshape. Parts made here are imported as STEP.
 

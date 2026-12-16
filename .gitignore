@@ -19,6 +19,9 @@ cad/out/*.svg
 *.fdb_latexmk
 *.synctex.gz
 
+# Claude Code: personal settings stay local (.claude/launch.json is shared)
+.claude/settings.local.json
+
 # OS / editor
 Thumbs.db
 .DS_Store
