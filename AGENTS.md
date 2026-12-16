@@ -35,7 +35,9 @@ an animation, and a report.
 - **Dependencies:** add them with `uv add` (or `uv add --dev`), never with `pip install`. Then
   re-export `requirements.txt` with the command in the README, and commit `pyproject.toml`,
   `uv.lock` and `requirements.txt` in the same commit as the code that needs the package.
-- The agreed stack is NumPy, SciPy, SymPy, Matplotlib, CadQuery and pytest. Ask the team before
+- The agreed stack is NumPy, SciPy, SymPy, Matplotlib, pymoo, CadQuery and pytest. Optimization
+  plan: SciPy differential evolution (+ local polish) for the single-objective design, pymoo
+  NSGA-II for the Pareto front. Ask the team before
   adding anything heavy (PyTorch, JAX, …).
 - **`uv.lock` conflicts:** don't edit them by hand. Take `main`'s version, re-apply your
   `uv add`, and let uv rewrite the lock.

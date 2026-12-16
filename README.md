@@ -30,7 +30,8 @@ The assembly, mates and animation live in Onshape. Parts made here are imported 
 | Job | Library |
 |---|---|
 | Kinematics, Jacobians, κ along the test path | NumPy |
-| Optimization of the dimensions | SciPy (`differential_evolution`, then `minimize`) |
+| Optimization of the dimensions, single objective | SciPy (`differential_evolution`, then `minimize` to polish) |
+| Multi-objective optimization (Pareto front: compactness vs κ vs speed) | pymoo (NSGA-II) |
 | Deriving the Jacobians symbolically (and LaTeX for the report) | SymPy |
 | Plots for the report | Matplotlib |
 | Parametric CAD → STEP | CadQuery |
