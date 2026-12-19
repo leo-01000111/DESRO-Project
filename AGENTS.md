@@ -13,6 +13,10 @@ are in [README.md](README.md).
 Deliverables: optimization problem, ~5 candidate architectures, detailed CAD of the chosen one,
 an animation, and a report.
 
+Reference papers are kept **outside git** (they're copyrighted) in a `papers/` folder next to the
+repo (`../papers/` from the repo root). Ask a teammate for them. Never commit PDFs of papers;
+cite them in the report's BibTeX instead.
+
 ## How the work flows
 
 - **Geometry is code.** Parts are parametric CadQuery scripts in `cad/`. Each script writes a STEP
