@@ -1,11 +1,11 @@
 # AGENTS.md
 
 Instructions for anyone working in this repo, humans and AI coding agents alike (Claude Code,
-Codex, Cursor, Copilotâ€¦). Three people share it, so the git rules below are not optional.
+Codex, Cursor, Copilot…). Three people share it, so the git rules below are not optional.
 
 ## The project
 
-DESRO Project 3 (ECN, Mechanical Design Methods in Robotics): design a 4-DOF parallel SchĂ¶nflies
+DESRO Project 3 (ECN, Mechanical Design Methods in Robotics): design a 4-DOF parallel Schönflies
 motion generator (3 translations + 1 rotation about the vertical axis). Architecture: 4 actuated
 revolute joints, each leg with a parallelogram built from universal joints. Full specifications
 are in [README.md](README.md).
@@ -21,6 +21,29 @@ an animation, and a report.
   document by hand. Mates and the animation are done in Onshape, not here.
 - **Numbers come from the analysis.** Dimensions should eventually come from the kinematics and
   optimization code, not be typed into several places by hand.
+
+## The TODO list
+
+[TODO.md](TODO.md) is the plan and the record of who did what. Its own header explains the
+format; in short, one line per task, claim with ` — doing: <name>`, finish with
+` — <name> · <YYYY-MM-DD>`.
+
+- **Before starting work,** read TODO.md and find the task(s) the work belongs to. If none fits,
+  add one with the next free ID in the right phase (and tell your human) rather than working
+  off-list.
+- **Claim first.** Add ` — doing: <name>` to the task, then `git pull --rebase`, commit only that
+  line ("claim 3.4") and push, before doing the work. If someone else's name is already on it,
+  stop and ask.
+- **Finish in the same commit.** When the work is done and checked, tick the box and replace the
+  claim with ` — <name> · <YYYY-MM-DD>` in the commit that delivers the work, and mention the ID in
+  the message ("done 3.4: …").
+- **Partly done?** Leave the box unticked and the claim in place; add a short status after it if
+  useful (` — doing: Igor (A, B derived; tests missing)`).
+- **The name is the person, not the tool.** An agent writes the name of the human it works for,
+  never its own. Ask your human for their name if you don't know it.
+- Never tick, unclaim or edit someone else's task line without their OK. Never renumber or delete
+  tasks: strike them through (`~~…~~`) instead.
+- Keep the header (deadline, phase leads) up to date when that information changes.
 
 ## Conventions
 

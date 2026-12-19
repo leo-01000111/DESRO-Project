@@ -18,6 +18,7 @@ Specifications from the brief:
 
 | Path | What |
 |---|---|
+| `TODO.md` | The plan, task by task, with who did what. Claim a task before starting it. |
 | `cad/` | Parametric parts in CadQuery (Python). Each script writes a STEP file to `cad/out/`. |
 | `cad/check_step.py` | Re-imports a STEP file, prints validity, volume and bounding box, and writes an SVG preview. |
 | `cad/out/` | Generated STEP files, imported into the shared Onshape document. |
