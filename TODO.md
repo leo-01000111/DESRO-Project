@@ -2,8 +2,11 @@
 
 DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor.
 
-- **Deadline:** _to confirm with Prof. Caro (task 1.5)_
-- **Report format / length / submission:** _to confirm (task 1.5)_
+- **Deadline:** not given. The brief says the report is due "by the end of the practical work".
+  The last TP was 16 Dec 2026; the last DESRO lecture is 11 Jan 2027; the DS exam is on
+  8 Jan 2027 (to double-check, one calendar note says 14 Jan).
+- **Report format / length:** not specified in the brief.
+- **Submission:** by email to Prof. Caro, unless Hippocampus has a submission space for it.
 - **Phase leads:** _to agree (task 1.6)_
 
 ## How to use this file
@@ -27,15 +30,16 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 ## 1 · Organisation
 
 - [x] 1.1 Repo, uv environment, AGENTS.md, sandbox — Leon · 2026-12-16
-- [ ] 1.2a Clone, `uv sync`, open the sandbox: Leon
+- [x] 1.2a Clone, `uv sync`, open the sandbox: Leon — Leon · 2026-12-19
 - [ ] 1.2b Clone, `uv sync`, open the sandbox: Julian
 - [ ] 1.2c Clone, `uv sync`, open the sandbox: Igor
-- [ ] 1.3a LaTeX installed and a test document builds: Leon
+- [x] 1.3a LaTeX installed and a test document builds: Leon — Leon · 2026-12-19
 - [ ] 1.3b LaTeX installed and a test document builds: Julian
 - [ ] 1.3c LaTeX installed and a test document builds: Igor
-- [ ] 1.4 Shared Onshape document created and shared with all 3
-- [ ] 1.5 Deadline, report format/length and submission confirmed with Prof. Caro (fill in the header)
+- [x] 1.4 Shared Onshape document created and shared with all 3 — Leon · 2026-12-19
+- [x] 1.5 Deadline, report format/length and submission looked up (see header) — Leon · 2026-12-19
 - [ ] 1.6 A lead agreed for each phase (fill in the header)
+- [ ] 1.7 Check Hippocampus for a submission space; otherwise email to Prof. Caro
 
 ## 2 · Architecture survey & selection
 
