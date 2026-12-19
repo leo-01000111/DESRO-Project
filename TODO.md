@@ -2,9 +2,7 @@
 
 DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor.
 
-- **Deadline:** not given. The brief says the report is due "by the end of the practical work".
-  The last TP was 16 Dec 2026; the last DESRO lecture is 11 Jan 2027; the DS exam is on
-  8 Jan 2027 (to double-check, one calendar note says 14 Jan).
+- **Deadline:** report due **15 Jan 2027** (from Igor, 2026-12-19).
 - **Report format / length:** not specified in the brief.
 - **Submission:** by email to Prof. Caro, unless Hippocampus has a submission space for it.
 - **Phase leads:** _to agree (task 1.6)_
