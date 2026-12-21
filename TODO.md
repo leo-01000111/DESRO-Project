@@ -5,7 +5,11 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 - **Deadline:** report due **15 Jan 2027** (from Igor, 2026-12-19).
 - **Report format / length:** not specified in the brief.
 - **Submission:** by email to Prof. Caro, unless Hippocampus has a submission space for it.
-- **Phase leads:** _to agree (task 1.6)_
+- **Phase leads:**
+  - Organisation, architecture survey (literature review) and report: shared by all 3
+  - Kinematic model (phase 3): **Leon**
+  - Optimisation (phase 4): **Julian**
+  - Detailed design, CAD & animation (phase 5): **Igor**
 
 ## How to use this file
 
@@ -25,7 +29,7 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 - [x] 3.2 Analytic inverse kinematics — Leon · 2026-12-21
 ```
 
-## 1 · Organisation
+## 1 · Organisation — all 3
 
 - [x] 1.1 Repo, uv environment, AGENTS.md, sandbox — Leon · 2026-12-16
 - [x] 1.2a Clone, `uv sync`, open the sandbox: Leon — Leon · 2026-12-19
@@ -36,10 +40,10 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 - [ ] 1.3c LaTeX installed and a test document builds: Igor
 - [x] 1.4 Shared Onshape document created and shared with all 3 — Leon · 2026-12-19
 - [x] 1.5 Deadline, report format/length and submission looked up (see header) — Leon · 2026-12-19
-- [ ] 1.6 A lead agreed for each phase (fill in the header)
+- [x] 1.6 A lead agreed for each phase (fill in the header) — Leon, Julian, Igor · 2026-12-21
 - [ ] 1.7 Check Hippocampus for a submission space; otherwise email to Prof. Caro
 
-## 2 · Architecture survey & selection
+## 2 · Architecture survey & selection — all 3
 
 - [ ] 2.1 References gathered: McGill SMG [4], H4 [7], T3R1 [6], Carricato [5], Par4/Quattro, serial SCARA baseline
 - [ ] 2.2 Fact sheet per candidate (≥ 5): chain, actuator placement, rotation range, pros/cons
@@ -47,7 +51,7 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 - [ ] 2.4 Comparison table: rotation range, conditioning, compactness, moving inertia, complexity
 - [ ] 2.5 Selection agreed by all 3, justification written down
 
-## 3 · Kinematic model (`analysis/`)
+## 3 · Kinematic model (`analysis/`) — lead: Leon
 
 - [ ] 3.1 Parameters and frames, consistent with the sandbox
 - [ ] 3.2 Analytic inverse kinematics
@@ -58,7 +62,7 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 - [ ] 3.7 Test cycle: path, motion law, 500 ms timing → joint speeds and accelerations
 - [ ] 3.8 Tests: IK↔FK round trip, Jacobians vs finite differences, agreement with the sandbox
 
-## 4 · Optimisation
+## 4 · Optimisation — lead: Julian
 
 - [ ] 4.1 Problem written out: design variables, bounds, constraints, objectives
 - [ ] 4.2 Compactness metric defined
@@ -70,7 +74,7 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 - [ ] 4.8 Figures: Pareto front, isoconditioning map, joint speeds over the cycle
 - [ ] 4.9 Final dimensions exported to `design.json` (read by CAD and sandbox)
 
-## 5 · Detailed design, CAD & animation
+## 5 · Detailed design, CAD & animation — lead: Igor
 
 - [ ] 5.1 Rough inverse dynamics over the cycle → actuator torques
 - [ ] 5.2 Motor and gearbox chosen from a catalogue
@@ -82,7 +86,7 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 - [ ] 5.8 Animation of the test cycle, exported to video
 - [ ] 5.9 Renders for the report
 
-## 6 · Report (`report/`)
+## 6 · Report (`report/`) — all 3
 
 - [ ] 6.1 LaTeX skeleton that builds on Windows and macOS, with BibTeX
 - [ ] 6.2 Introduction and specifications
