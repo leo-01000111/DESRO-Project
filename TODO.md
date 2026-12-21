@@ -88,7 +88,7 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 
 ## 6 · Report (`report/`) — all 3
 
-- [ ] 6.1 LaTeX skeleton that builds on Windows and macOS, with BibTeX
+- [ ] 6.1 LaTeX skeleton that builds on Windows and macOS, with BibTeX — doing: Leon (builds on Windows; macOS not checked)
 - [ ] 6.2 Introduction and specifications
 - [ ] 6.3 Architecture survey
 - [ ] 6.4 Kinematic model

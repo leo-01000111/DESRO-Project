@@ -1,0 +1,59 @@
+% DESRO Project 3: parallel Schönflies motion generator. Main file of the report.
+% Build from this folder (report/):  pdflatex main, bibtex main, pdflatex main, pdflatex main
+% (or `latexmk -pdf main` where latexmk works). See README.md.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% Shared notation: define symbols here so every chapter writes them the same way.
+\newcommand{\vect}[1]{\bm{#1}}             % vectors and matrices in bold
+\newcommand{\pose}{\vect{x}}               % platform pose (x, y, z, phi)
+\newcommand{\joints}{\vect{q}}             % actuated joint angles
+\newcommand{\JA}{\mathbf{A}}               % forward Jacobian (constraints wrt pose)
+\newcommand{\JB}{\mathbf{B}}               % inverse Jacobian (constraints wrt joints)
+\newcommand{\Lc}{L_\mathrm{c}}             % characteristic length
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Design of a Parallel Schönflies Motion Generator\\[0.5ex]
+  \large DESRO --- Mechanical Design Methods in Robotics, Project 3}
+\author{Leon Gorecki \and Julian \todo{surname} \and Igor \todo{surname}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \todo{abstract, written last}
+\end{abstract}
+
+\tableofcontents
+
+\input{chapters/introduction}
+\input{chapters/architecture}
+\input{chapters/kinematics}
+\input{chapters/optimisation}
+\input{chapters/design}
+\input{chapters/conclusion}
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}
