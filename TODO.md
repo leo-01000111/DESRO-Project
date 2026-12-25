@@ -45,10 +45,10 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 
 ## 2 · Architecture survey & selection — all 3
 
-- [ ] 2.1 References gathered: McGill SMG [4], H4 [7], T3R1 [6], Carricato [5], Par4/Quattro, serial SCARA baseline
-- [ ] 2.2 Fact sheet per candidate (≥ 5): chain, actuator placement, rotation range, pros/cons
+- [ ] 2.1 References gathered: McGill SMG [4], H4 [7], T3R1 [6], Carricato [5], Par4/Quattro, serial SCARA baseline — doing: Leon
+- [ ] 2.2 Fact sheet per candidate (≥ 5): chain, actuator placement, rotation range, pros/cons — doing: Leon
 - [ ] 2.3 Mobility check of the chosen architecture (Schönflies motion of the platform)
-- [ ] 2.4 Comparison table: rotation range, conditioning, compactness, moving inertia, complexity
+- [ ] 2.4 Comparison table: rotation range, conditioning, compactness, moving inertia, complexity — doing: Leon
 - [ ] 2.5 Selection agreed by all 3, justification written down
 
 ## 3 · Kinematic model (`analysis/`) — lead: Leon
