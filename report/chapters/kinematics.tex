@@ -113,7 +113,65 @@ legs.
 \subsection{Jacobian matrices}
 \label{sec:jacobians}
 
-\todo{$\JA\,\dot{\pose} + \JB\,\dot{\joints} = \vect{0}$}
+The velocity model relates the velocity of the platform
+$\dot{\pose} = (\dot{x}, \dot{y}, \dot{z}, \dot{\varphi})$ to the motor speeds $\dot{\joints}$.
+Differentiating \cref{eq:constraint} with respect to time gives $\vect{f}_i^\top \dot{\vect{f}}_i = 0$, and
+with $\dot{\vect{f}}_i = \dot{\vect{p}}_i - \dot{\vect{e}}_i$:
+\begin{equation}
+  \label{eq:velocity}
+  \vect{f}_i^\top \dot{\vect{p}}_i = \vect{f}_i^\top \dot{\vect{e}}_i .
+\end{equation}
+Both ends of a forearm therefore have the same velocity along it.
+
+The velocities of the attachment points follow from \cref{eq:attachment}:
+\begin{equation}
+  \dot{\vect{p}}_{1,2} = (\dot{x} - r\dot{\varphi},\; \dot{y},\; \dot{z}) , \qquad
+  \dot{\vect{p}}_{3,4} = (\dot{x} + r\dot{\varphi},\; \dot{y},\; \dot{z}) ,
+\end{equation}
+and those of the elbows from \cref{eq:elbow}:
+\begin{equation}
+  \dot{\vect{e}}_i = -L_1 \dot{q}_i
+  \begin{bmatrix}
+    \cos\alpha_i \sin q_i \\ \sin\alpha_i \sin q_i \\ \cos q_i
+  \end{bmatrix} .
+\end{equation}
+With $\vect{f}_i = (f_{i,x}, f_{i,y}, f_{i,z})$ being expressed in the base frame, the 4 equations
+\eqref{eq:velocity} can be written as
+\begin{equation}
+  \label{eq:jacobians}
+  \JA\,\dot{\pose} = \JB\,\dot{\joints} ,
+\end{equation}
+with
+\begin{equation}
+  \JA =
+  \begin{bmatrix}
+    f_{1,x} & f_{1,y} & f_{1,z} & -r f_{1,x} \\
+    f_{2,x} & f_{2,y} & f_{2,z} & -r f_{2,x} \\
+    f_{3,x} & f_{3,y} & f_{3,z} & +r f_{3,x} \\
+    f_{4,x} & f_{4,y} & f_{4,z} & +r f_{4,x}
+  \end{bmatrix} , \qquad
+  \JB =
+  \begin{bmatrix}
+    k_1 & 0 & 0 & 0 \\
+    0 & k_2 & 0 & 0 \\
+    0 & 0 & k_3 & 0 \\
+    0 & 0 & 0 & k_4
+  \end{bmatrix}
+\end{equation}
+and
+\begin{equation}
+  k_i = -L_1 \left( f_{i,x} \cos\alpha_i \sin q_i + f_{i,y} \sin\alpha_i \sin q_i
+  + f_{i,z} \cos q_i \right) .
+\end{equation}
+$\JB$ is diagonal, as each motor only moves its own leg.
+
+When $\JB$ is invertible, the motor speeds are obtained from the velocity of the platform, and when $\JA$ is
+invertible, the velocity of the platform is obtained from the motor speeds:
+\begin{equation}
+  \label{eq:velocity-models}
+  \dot{\joints} = \JB^{-1} \JA\,\dot{\pose} , \qquad
+  \dot{\pose} = \JA^{-1} \JB\,\dot{\joints} .
+\end{equation}
 
 \subsection{Singularity analysis}
 \label{sec:singularities}

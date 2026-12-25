@@ -74,3 +74,19 @@ def ik(X, p, elbow_out=True):
     sign = 1 if elbow_out else -1
     q[ok] = psi[ok] + sign * np.arccos(C[ok] / M[ok])
     return q
+
+
+def jacobians(X, q, p):
+    """Matrices A and B of the velocity model A Xdot = B qdot, at a closed pose (X, q).
+
+    Row i states that both ends of forearm i have the same speed along it: f_i . pdot_i = f_i . edot_i.
+    Xdot = (xdot, ydot, zdot, phidot). A is in mm, except its last column in mm^2. B is diagonal, in mm^2.
+    """
+    q = np.asarray(q, dtype=float)
+    alpha = np.asarray(p.alpha)
+    f = attachments(X, p) - elbows(q, p)
+    slide = np.array([-p.r, -p.r, p.r, p.r])  # d(slide along x)/d(phi): half A, then half B
+
+    A = np.column_stack([f, slide * f[:, 0]])
+    k = -p.L1 * ((f[:, 0] * np.cos(alpha) + f[:, 1] * np.sin(alpha)) * np.sin(q) + f[:, 2] * np.cos(q))
+    return A, np.diag(k)
