@@ -53,10 +53,10 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 
 ## 3 · Kinematic model (`analysis/`) — lead: Leon
 
-- [ ] 3.1 Parameters and frames, consistent with the sandbox
-- [ ] 3.2 Analytic inverse kinematics
+- [ ] 3.1 Parameters and frames, consistent with the sandbox — doing: Leon (equations and code done; report figure missing)
+- [x] 3.2 Analytic inverse kinematics — Leon · 2026-12-25
 - [ ] 3.3 Numerical forward kinematics
-- [ ] 3.4 Constraint equations → A, B Jacobians in SymPy
+- [ ] 3.4 Constraint equations → A, B Jacobians in SymPy — doing: Leon (constraints done; Jacobians missing)
 - [ ] 3.5 Characteristic length (justified) + κ of the normalized forward and inverse Jacobians
 - [ ] 3.6 Singularity analysis (serial and parallel)
 - [ ] 3.7 Test cycle: path, motion law, 500 ms timing → joint speeds and accelerations

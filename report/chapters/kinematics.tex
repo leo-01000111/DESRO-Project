@@ -5,17 +5,105 @@
 \subsection{Parameters and frames}
 \label{sec:frames}
 
-\todo{}
+The base frame has its origin on the centre line of the robot, at the height of the motor axes,
+with $z$ pointing up. Leg $i$ moves in a vertical plane at an angle $\alpha_i$ from the $x$ axis,
+measured counterclockwise from above. Its motor is at a distance $R$ from the centre line and
+drives an arm of length $L_1$, with $q_i$ being the angle of the arm below the horizontal.
+
+The distance from the centre line to the elbow $E_i$ is
+\begin{equation}
+  \rho_i = R + L_1 \cos q_i ,
+\end{equation}
+and the position of the elbow in the base frame is
+\begin{equation}
+  \label{eq:elbow}
+  \vect{e}_i =
+  \begin{bmatrix}
+    \rho_i \cos\alpha_i \\ \rho_i \sin\alpha_i \\ -L_1 \sin q_i
+  \end{bmatrix} .
+\end{equation}
+
+The legs are evenly spaced, with $\alpha_i = \SI{45}{\degree}$, \SI{135}{\degree},
+\SI{225}{\degree} and \SI{315}{\degree}.
+
+The pose of the platform is $\pose = (x, y, z, \varphi)$, with $\vect{p} = (x, y, z)$ being the
+centre of the pinion and $\varphi$ the angle of the tool about the vertical, counterclockwise from
+above. The platform is made of two halves which slide along $x$, each carrying a rack that meshes
+with the pinion of radius $r$. Half $A$, on the $+y$ side, carries legs 1 and 2, and half $B$, on
+the $-y$ side, carries legs 3 and 4. A rotation $\varphi$ moves the two halves in opposite
+directions:
+\begin{equation}
+  \label{eq:slide}
+  \Delta x_A = -r\varphi , \qquad \Delta x_B = +r\varphi .
+\end{equation}
+The attachment points $P_i$ of the legs are then
+\begin{equation}
+  \label{eq:attachment}
+  \begin{aligned}
+    \vect{p}_1 &= \vect{p} + (+a - r\varphi,\; +b,\; 0) , &
+    \vect{p}_2 &= \vect{p} + (-a - r\varphi,\; +b,\; 0) , \\
+    \vect{p}_3 &= \vect{p} + (-a + r\varphi,\; -b,\; 0) , &
+    \vect{p}_4 &= \vect{p} + (+a + r\varphi,\; -b,\; 0) ,
+  \end{aligned}
+\end{equation}
+where $a$ and $b$ are the distances from the pinion centre to the attachment points along $x$
+and $y$ at $\varphi = 0$.
+
+\todo{figure: side and top views of one leg, top view of the platform}
 
 \subsection{Constraint equations}
 \label{sec:constraints}
 
-\todo{one constraint per leg; role of the parallelograms}
+Each forearm is a parallelogram made of two bars of length $L_2$, connected by two crossbars of
+width $w$. The crossbars are centred on $E_i$ and $P_i$ and both point along the motor axis, in the
+direction of the unit vector $\vect{u}_i$. The vectors along the two bars are
+\begin{equation}
+  \Bigl(\vect{p}_i \pm \frac{w}{2}\vect{u}_i\Bigr) - \Bigl(\vect{e}_i \pm \frac{w}{2}\vect{u}_i\Bigr)
+  = \vect{p}_i - \vect{e}_i .
+\end{equation}
+The two bars therefore remain parallel, and the width $w$ does not appear in the model. With
+$\vect{f}_i = \vect{p}_i - \vect{e}_i$ being the forearm vector, its length $L_2$ gives one
+constraint per leg:
+\begin{equation}
+  \label{eq:constraint}
+  c_i(\pose, q_i) = \vect{f}_i^\top \vect{f}_i - L_2^2 = 0 , \qquad i = 1, \dots, 4 .
+\end{equation}
+
+\todo{why the crossbars stay parallel, i.e.\ why the platform cannot tilt}
 
 \subsection{Inverse kinematics}
 \label{sec:ik}
 
-\todo{}
+The pose $\pose$ is known and the motor angles $\joints$ are sought. The attachment points follow from
+\cref{eq:attachment}, and each leg can then be solved separately. The vector from the motor of leg
+$i$ to $P_i$ is expressed along the directions of the leg, of its motor axis and of $z$:
+\begin{equation}
+  \begin{aligned}
+    d_i &= p_{i,x} \cos\alpha_i + p_{i,y} \sin\alpha_i - R , \\
+    t_i &= p_{i,y} \cos\alpha_i - p_{i,x} \sin\alpha_i , \\
+    h_i &= p_{i,z} .
+  \end{aligned}
+\end{equation}
+The forearm vector in this frame is
+$\vect{f}_i = (d_i - L_1 \cos q_i,\; t_i,\; h_i + L_1 \sin q_i)$, and \cref{eq:constraint} becomes
+\begin{equation}
+  U_i \cos q_i + V_i \sin q_i = W_i ,
+\end{equation}
+with
+\begin{equation}
+  U_i = -2 d_i L_1 , \qquad
+  V_i = 2 h_i L_1 , \qquad
+  W_i = L_2^2 - L_1^2 - d_i^2 - t_i^2 - h_i^2 .
+\end{equation}
+With $M_i = \sqrt{U_i^2 + V_i^2}$ and $\psi_i = \operatorname{atan2}(V_i, U_i)$, this can be written
+as $M_i \cos(q_i - \psi_i) = W_i$, and the solutions are
+\begin{equation}
+  \label{eq:ik}
+  q_i = \psi_i \pm \arccos\frac{W_i}{M_i} .
+\end{equation}
+The attachment point is out of reach if $|W_i| > M_i$. Otherwise each leg has 2 solutions, with the
+elbow being either outwards or inwards. The outward solution, given by the $+$ sign, is used for all
+legs.
 
 \subsection{Forward kinematics}
 \label{sec:fk}
