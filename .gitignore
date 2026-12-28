@@ -26,3 +26,6 @@ cad/out/*.svg
 Thumbs.db
 .DS_Store
 .vscode/
+
+# Personal notes
+ideas.md
