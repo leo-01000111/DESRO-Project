@@ -14,14 +14,14 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 ## How to use this file
 
 - One line per task. Never put two tasks on one line, and never split a task across lines.
-- **Claim before you start:** add ` — doing: <name>` at the end of the line, commit and push straight
-  away (`git pull --rebase` first), so nobody else starts the same task.
-- **When it's finished:** tick the box and replace the claim with ` — <name> · <YYYY-MM-DD>`, in the
-  same commit as the work itself.
+- **Claim before you start:** add  `— doing: <name>` at the end of the line, commit and push straight
+away (`git pull --rebase` first), so nobody else starts the same task.
+- **When it's finished:** tick the box and replace the claim with  `— <name> · <YYYY-MM-DD>`, in the
+same commit as the work itself.
 - **IDs never change.** New tasks take the next free number in their phase; dropped tasks are
-  struck through (`~~…~~`) rather than deleted. Refer to tasks by ID in commits ("done 3.4").
-- Several people on one task: list them all (` — Leon, Igor · 2026-12-21`).
-- Unclaiming: remove your ` — doing: <name>` and push.
+struck through (`~~…~~`) rather than deleted. Refer to tasks by ID in commits ("done 3.4").
+- Several people on one task: list them all ( `— Leon, Igor · 2026-12-21`).
+- Unclaiming: remove your  `— doing: <name>` and push.
 
 ```markdown
 - [ ] 3.4 Constraint equations → A, B Jacobians in SymPy
@@ -33,10 +33,10 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 
 - [x] 1.1 Repo, uv environment, AGENTS.md, sandbox — Leon · 2026-12-16
 - [x] 1.2a Clone, `uv sync`, open the sandbox: Leon — Leon · 2026-12-19
-- [ ] 1.2b Clone, `uv sync`, open the sandbox: Julian
+- [x] 1.2b Clone, `uv sync`, open the sandbox: Julian — Julian · 2026-12-19
 - [ ] 1.2c Clone, `uv sync`, open the sandbox: Igor
 - [x] 1.3a LaTeX installed and a test document builds: Leon — Leon · 2026-12-19
-- [ ] 1.3b LaTeX installed and a test document builds: Julian
+- [x] 1.3b LaTeX installed and a test document builds: Julian — Julian · 2026-12-28
 - [ ] 1.3c LaTeX installed and a test document builds: Igor
 - [x] 1.4 Shared Onshape document created and shared with all 3 — Leon · 2026-12-19
 - [x] 1.5 Deadline, report format/length and submission looked up (see header) — Leon · 2026-12-19
@@ -64,10 +64,10 @@ DESRO Project 3: parallel Schönflies motion generator. Team: Leon, Julian, Igor
 
 ## 4 · Optimisation — lead: Julian
 
-- [ ] 4.1 Problem written out: design variables, bounds, constraints, objectives
-- [ ] 4.2 Compactness metric defined
-- [ ] 4.3 Constraint functions: cycle reachable, κ < 10, joint ranges, peak speed
-- [ ] 4.4 Single objective: SciPy differential evolution + polish
+- [ ] 4.1 Problem written out: design variables, bounds, constraints, objectives — doing: Julian
+- [ ] 4.2 Compactness metric defined — doing: Julian 
+- [ ] 4.3 Constraint functions: cycle reachable, κ < 10, joint ranges, peak speed — doing: Julian
+- [ ] 4.4 Single objective: SciPy differential evolution + polish 
 - [ ] 4.5 Multi-objective: pymoo NSGA-II Pareto front
 - [ ] 4.6 Final design picked from the front, with justification
 - [ ] 4.7 Sensitivity: change of κ for ±5 % on each dimension
