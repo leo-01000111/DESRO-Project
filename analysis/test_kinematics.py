@@ -1,6 +1,10 @@
 import numpy as np
+import sympy as sp
 
-from kinematics import Params, attachments, constraints, elbows, ik
+from kinematics import (
+    Params, attachments, condition_numbers, constraints, elbows, fk, ik, jacobians,
+    motor_accelerations, motor_speeds,
+)
 
 P = Params(R=200, L1=300, L2=700, a=70, b=45, r=25)  # arbitrary test dimensions
 
@@ -69,3 +73,104 @@ def test_ik_closes_the_legs_on_random_poses():
 
 def test_ik_out_of_reach():
     assert np.all(np.isnan(ik([0, 0, -1100, 0], P)))
+
+
+def random_poses(n):
+    rng = np.random.default_rng(1)
+    return rng.uniform([-150, -150, -750, -np.pi / 2], [150, 150, -500, np.pi / 2], size=(n, 4))
+
+
+def test_jacobians_predict_the_motor_speeds():
+    # move the platform a little, and compare the change of the IK with B^-1 A Xdot
+    rng = np.random.default_rng(2)
+    dt = 1e-5
+    for X in random_poses(200):
+        Xdot = rng.uniform(-1, 1, 4) * [100, 100, 100, 1]
+        A, B = jacobians(X, ik(X, P), P)
+        qdot = (ik(X + Xdot * dt, P) - ik(X - Xdot * dt, P)) / (2 * dt)
+        np.testing.assert_allclose(np.linalg.solve(B, A @ Xdot), qdot, atol=1e-6)
+
+
+def test_jacobians_match_sympy():
+    # c = f . f - L2^2 differentiated symbolically: dc/dX = 2 A and dc/dq = -2 B
+    x, y, z, phi = X = sp.symbols("x y z phi")
+    q = sp.symbols("q1:5")
+    signs = [(1, 1, -1), (-1, 1, -1), (-1, -1, 1), (1, -1, 1)]  # of a, b and r
+    c = []
+    for qi, alpha, (sa, sb, sr) in zip(q, (45, 135, 225, 315), signs):
+        alpha = sp.rad(alpha)
+        rho = P.R + P.L1 * sp.cos(qi)
+        e = sp.Matrix([rho * sp.cos(alpha), rho * sp.sin(alpha), -P.L1 * sp.sin(qi)])
+        f = sp.Matrix([x + sa * P.a + sr * P.r * phi, y + sb * P.b, z]) - e
+        c.append(f.dot(f) - P.L2**2)
+    c = sp.Matrix(c)
+    dX = sp.lambdify([X, q], c.jacobian(X))
+    dq = sp.lambdify([X, q], c.jacobian(q))
+    for pose in random_poses(20):
+        joints = ik(pose, P)
+        A, B = jacobians(pose, joints, P)
+        np.testing.assert_allclose(A, dX(pose, joints) / 2, atol=1e-6)
+        np.testing.assert_allclose(B, -dq(pose, joints) / 2, atol=1e-6)
+
+
+def test_motor_accelerations_match_finite_differences():
+    rng = np.random.default_rng(3)
+    dt = 1e-4
+    for X in random_poses(200):
+        V = rng.uniform(-1, 1, 4) * [100, 100, 100, 1]
+        acc = rng.uniform(-1, 1, 4) * [1000, 1000, 1000, 10]
+        before, now, after = (ik(X + V * s + acc * s**2 / 2, P) for s in (-dt, 0, dt))
+        expected = (after - 2 * now + before) / dt**2
+        np.testing.assert_allclose(motor_accelerations(X, now, V, acc, P), expected, atol=1e-4)
+
+
+def test_motor_acceleration_hand_example():
+    # arm horizontal, forearm vertical, platform sliding sideways at constant speed
+    p = Params(R=200, L1=300, L2=600, a=0, b=0, r=25, alpha=(0.0,) * 4)
+    X, q, V = [500, 0, -600, 0], np.zeros(4), [900, 0, 0, 0]
+    np.testing.assert_allclose(motor_speeds(X, q, V, p), 0, atol=1e-12)
+    np.testing.assert_allclose(motor_accelerations(X, q, V, np.zeros(4), p), 900**2 / (300 * 600))
+
+
+def test_fk_recovers_the_pose():
+    for X in random_poses(200):
+        guess = X + [20, -20, 20, 0.2]
+        np.testing.assert_allclose(fk(ik(X, P), guess, P), X, atol=1e-6)
+
+
+def home(p, z):
+    """Forearm components |fx|, |fy|, |fz| at the pose (0, 0, z, 0)."""
+    X = [0, 0, z, 0]
+    q = ik(X, p)
+    return X, q, np.abs(attachments(X, p) - elbows(q, p))[0]
+
+
+def test_conditioning_at_the_home_pose():
+    # the columns of A are orthogonal there, so with Lc = r kappa is a ratio of forearm components
+    X, q, F = home(P, -600)
+    kappa_A, kappa_B, kappa_J = condition_numbers(X, q, P, Lc=P.r)
+    np.testing.assert_allclose(kappa_A, F.max() / F.min())
+    np.testing.assert_allclose(kappa_B, 1)
+    np.testing.assert_allclose(kappa_J, kappa_A)
+    A, _ = jacobians(X, q, P)
+    np.testing.assert_allclose(np.linalg.det(A), 16 * P.r * F[0]**2 * F[1] * F[2])
+
+
+def test_stretched_leg_is_a_serial_singularity():
+    p = Params(R=200, L1=300, L2=700, a=0, b=0, r=25, alpha=(0.0,) * 4)
+    q = np.full(4, np.pi / 6)
+    X = [200 + 1000 * np.cos(np.pi / 6), 0, -500, 0]
+    np.testing.assert_allclose(np.diag(jacobians(X, q, p)[1]), 0, atol=1e-9)
+
+
+SANDBOX_KAPPA = [
+    ([0, 0, -600, 0], 7.981382),
+    ([100, -50, -650, 0.7], 8.360108),
+    ([-150, 0, -575, -0.785], 8.163891),
+]
+
+
+def test_kappa_matches_the_sandbox():
+    # values from sandbox/kinematics.js, conditioning(X, P) with these parameters and Lc = 100
+    for X, expected in SANDBOX_KAPPA:
+        np.testing.assert_allclose(condition_numbers(X, ik(X, P), P, Lc=100)[2], expected, rtol=1e-5)
