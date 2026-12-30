@@ -2,15 +2,107 @@
 \section{Architecture survey}
 \label{sec:architecture}
 
+The robot has to produce Schönflies motion, i.e.\ three translations and one rotation about the
+vertical. Seven existing robots are compared: a serial SCARA as the baseline, the four parallel
+families named in the specifications, and two successors of the H4.
+
 \subsection{Candidate architectures}
 \label{sec:candidates}
 
-\todo{one paragraph per candidate (at least 5), e.g.\ Par4~\cite{nabat2005par4}, H4~\cite{amine2012h4}, McGill SMG~\cite{karimi2018dynamics}}
+\paragraph{Serial SCARA.} Two revolute joints position the tool horizontally, and a third and a
+fourth axis provide the vertical translation and the rotation. The architecture is simple and the
+rotation is practically unlimited, but part of the motors is carried by the moving arm. It is
+nevertheless fast: the Stäubli TS2-60 is specified at \SI{0.27}{s} for the 25-300-25~mm cycle with
+\SI{2}{kg}~\cite{staubli2025ts260}.
+
+\paragraph{McGill SMG.} Two identical legs of type R$\Pi\Pi$R, with $\Pi$ being a parallelogram joint,
+connect the base to a rigid platform~\cite{angeles2006smg}. The four motors are fixed to the base in
+two drive units, each combining two motors through a planetary gear train. The robot was designed for
+the same \SI{500}{ms} cycle, and was still being tuned to reach it in 2006~\cite{angeles2006slides}.
+
+\paragraph{H4.} Four legs, each with a base-mounted motor and a parallelogram as in the Delta robot, are
+connected to a platform articulated by two revolute joints~\cite{pierrot1999h4}. The relative
+motion of the platform parts produces the rotation. It is limited to \SI{\pm 45}{\degree}, and gears
+with a ratio of 4:1 extend it to \SI{\pm 180}{\degree}~\cite{pierrot2001h4}. The legs cannot be evenly
+spaced at \SI{90}{\degree}, as this leads to a singularity, and the conditioning can vary strongly with
+the tool orientation~\cite{krut2003i4}.
+
+\paragraph{I4.} The revolute joints of the H4 platform are replaced by prismatic joints, and the gears by
+racks and pinions~\cite{krut2003i4}. The sliding of the two lateral parts is converted into the
+rotation, with a range of \SI{\pm 180}{\degree} on the prototype. The legs can be placed symmetrically,
+and the forward kinematics has an analytical solution. A condition number below 3 was obtained over a
+large part of the workspace, for a version with linear motors. The mechanism is overconstrained, and the
+prismatic joints are reported to have a short service life at high
+acceleration~\cite{nabat2005par4}.
+
+\paragraph{Par4.} The platform is a planar parallelogram with revolute joints
+only~\cite{nabat2005par4}. This avoids the prismatic joints of the I4 while keeping evenly spaced
+motors. The rotation is limited to \SI{\pm 45}{\degree} and is amplified by a belt or by gears. The
+prototype reached 13~g and a cycle time of \SI{0.28}{s}. The architecture is sold as the Quattro, with a
+cycle of \SI{0.37}{s} at \SI{2}{kg}~\cite{omronquattro}.
+
+\paragraph{T3R1.} Four legs driven by linear motors on the base give three uncoupled
+translations~\cite{gogu2004t3r1,rat2009isoglide}. The rotation results from the difference between
+the two vertical motors. Its velocity ratio is proportional to $1/\cos\varphi$, so the range has to
+remain within \SI{\pm 90}{\degree}. The mechanism is overconstrained.
+
+\paragraph{Fully isotropic mechanisms.} In the family of Carricato~\cite{carricato2005isotropic}, each
+motor drives one degree of freedom of the platform. The Jacobian matrices are diagonal and constant,
+which is the best possible conditioning over the whole workspace. No cycle time was found for these
+mechanisms.
 
 \subsection{Comparison and selection}
 \label{sec:selection}
 
-\todo{comparison table and the justification of the choice}
+The candidates are compared in \cref{tab:architectures}. The test cycle requires a rotation of
+\SI{90}{\degree}, i.e.\ \SI{\pm 45}{\degree}.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}l p{2.4cm} p{2.4cm} p{2.7cm} p{1.5cm} p{2.9cm}@{}}
+    \toprule
+    Robot & Motors & Rotation range & Conditioning & Cycle time & Main drawback \\
+    \midrule
+    SCARA & rotary, partly on the arm & practically unlimited & depends on the pose & \SI{0.27}{s} &
+      motors carried by the arm \\
+    McGill SMG & 4 rotary, on the base & not found & optimised by design & \SI{0.5}{s} (target) &
+      complex drive units \\
+    H4 & 4 rotary or linear, on the base & \SI{\pm 45}{\degree}, \SI{\pm 180}{\degree} with gears &
+      varies with the tool angle & not found & no even leg spacing \\
+    I4 & 4 rotary or linear, on the base & \SI{\pm 180}{\degree} & $\kappa < 3$ (linear motors) &
+      not found & wear of the slides \\
+    Par4 & 4 rotary, on the base & \SI{\pm 45}{\degree}, amplified & bounded by design &
+      \SI{0.28}{s} & amplification needed \\
+    T3R1 & 4 linear, on the base & below \SI{\pm 90}{\degree} & uncoupled translations & not found &
+      linear motors, overconstrained \\
+    Isotropic & one per leg & not found & constant, ideal & not found & no published cycle time \\
+    \bottomrule
+  \end{tabular}
+  \caption{Comparison of the candidate architectures.}
+  \label{tab:architectures}
+\end{table}
+
+The moving mass is expected to be lower where all motors are on the base, which is the case for the parallel robots
+whose motor location was found. Compactness could not be compared from the literature, as the overall
+sizes are rarely given. For the two commercial robots, the masses are \SI{39}{kg} for the
+TS2-60~\cite{staubli2025ts260} and \SI{117}{kg} for the Quattro~\cite{omronquattro}.
+
+The T3R1 and the isotropic mechanisms have the best conditioning, but no evidence was found that they
+can perform the cycle in \SI{500}{ms}. The McGill SMG requires special drive units, and the H4 does not
+allow evenly spaced legs. The two remaining parallel candidates are the I4 and the Par4, which differ by
+their platform only.
+
+The I4 platform is selected, with rotary motors. It provides the required rotation without an
+amplification stage, and the position of its parts is linear in $\varphi$, which simplifies the
+kinematic model. The Par4 is the closest alternative and has the advantage in speed, with a measured
+cycle time well below the specification. The drawback accepted with the I4 is the wear of the slides,
+and their loads have to be checked in the detailed design. At \SI{0.45}{s} per cycle, the Par4
+prototype already required an acceleration of \SI{100}{m\per s\squared}~\cite{nabat2005par4}, so the
+slides would have to withstand accelerations of this order.
+
+\todo{selection to be agreed by all three (task 2.5)}
 
 \subsection{Mobility of the chosen architecture}
 \label{sec:mobility}
